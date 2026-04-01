@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XCX 数据分析大屏</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+  <main class="screen">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">XCX ANALYTICS</p>
+        <h1>青少年自我认知与发展测评数据大屏</h1>
+        <p class="subtitle">聚合展示测评提交、心理预警、学业适配和兴趣方向分布，可作为校内数据看板和汇报参考。</p>
+      </div>
+      <div class="hero-actions">
+        <button id="refreshBtn">刷新数据</button>
+        <button id="seedBtn" class="ghost">生成示例数据</button>
+      </div>
+    </section>
+
+    <section class="metrics" id="metricCards"></section>
+
+    <section class="grid">
+      <article class="panel">
+        <div class="panel-head">
+          <h2>整体发展状态分布</h2>
+        </div>
+        <div id="overallDist" class="list-chart"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h2>核心兴趣方向热度</h2>
+        </div>
+        <div id="interestDist" class="list-chart"></div>
+      </article>
+
+      <article class="panel wide">
+        <div class="panel-head">
+          <h2>情景模块平均得分</h2>
+        </div>
+        <div id="scenarioScores" class="bar-chart"></div>
+      </article>
+
+      <article class="panel wide">
+        <div class="panel-head">
+          <h2>近 14 天提交趋势</h2>
+        </div>
+        <div id="trendChart" class="trend-chart"></div>
+      </article>
+
+      <article class="panel wide">
+        <div class="panel-head">
+          <h2>最近提交记录</h2>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>姓名</th>
+              <th>总分</th>
+              <th>状态</th>
+              <th>时间</th>
+            </tr>
+          </thead>
+          <tbody id="latestRows"></tbody>
+        </table>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const metricCards = document.getElementById('metricCards');
+    const overallDist = document.getElementById('overallDist');
+    const interestDist = document.getElementById('interestDist');
+    const scenarioScores = document.getElementById('scenarioScores');
+    const trendChart = document.getElementById('trendChart');
+    const latestRows = document.getElementById('latestRows');
+
+    const metricItems = [
+      ['total_submissions', '累计提交'],
+      ['avg_total_score', '平均总分'],
+      ['avg_psychological_score', '平均心理维度'],
+      ['avg_academic_score', '平均学业维度'],
+      ['avg_interest_score', '平均兴趣维度'],
+      ['emotion_alert_rate', '情绪预警率']
+    ];
+
+    function renderMetrics(totals) {
+      metricCards.innerHTML = metricItems.map(([key, label]) => {
+        const suffix = key === 'emotion_alert_rate' ? '%' : '';
+        return `
+          <article class="metric-card">
+            <span class="metric-label">${label}</span>
+            <strong class="metric-value">${totals[key] ?? 0}${suffix}</strong>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderListChart(target, items, valueKey = 'value', maxValue = null) {
+      const max = maxValue || Math.max(...items.map(item => item[valueKey] || 0), 1);
+      target.innerHTML = items.map(item => {
+        const width = ((item[valueKey] || 0) / max) * 100;
+        const right = item.avg_score !== undefined ? `${item.avg_score} 分` : `${item[valueKey] || 0}`;
+        return `
+          <div class="chart-row">
+            <div class="chart-label">${item.name}</div>
+            <div class="chart-track"><div class="chart-fill" style="width:${width}%"></div></div>
+            <div class="chart-value">${right}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderScenarioChart(items) {
+      scenarioScores.innerHTML = items.map(item => {
+        const width = ((item.avg_score || 0) / 6) * 100;
+        return `
+          <div class="chart-row">
+            <div class="chart-label long">${item.name}</div>
+            <div class="chart-track"><div class="chart-fill accent" style="width:${width}%"></div></div>
+            <div class="chart-value">${item.avg_score} / 6</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTrend(items) {
+      if (!items.length) {
+        trendChart.innerHTML = '<div class="empty">暂无趋势数据</div>';
+        return;
+      }
+      const max = Math.max(...items.map(item => item.submissions), 1);
+      trendChart.innerHTML = `
+        <div class="trend-bars">
+          ${items.map(item => `
+            <div class="trend-col">
+              <div class="trend-bar-wrap">
+                <div class="trend-bar" style="height:${(item.submissions / max) * 180}px"></div>
+              </div>
+              <div class="trend-value">${item.submissions}</div>
+              <div class="trend-date">${item.date.slice(5)}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderLatest(items) {
+      latestRows.innerHTML = items.map(item => `
+        <tr>
+          <td>${item.id}</td>
+          <td>${item.respondent_name}</td>
+          <td>${item.total_score}</td>
+          <td>${item.overall_level}</td>
+          <td>${item.created_at}</td>
+        </tr>
+      `).join('');
+    }
+
+    async function loadData() {
+      const [overviewRes, trendsRes] = await Promise.all([
+        fetch('/api/analytics/overview'),
+        fetch('/api/analytics/trends?days=14')
+      ]);
+      const overview = await overviewRes.json();
+      const trends = await trendsRes.json();
+
+      renderMetrics(overview.totals);
+      renderListChart(overallDist, overview.overall_distribution);
+      renderListChart(interestDist, overview.interest_distribution);
+      renderScenarioChart(overview.scenario_scores);
+      renderTrend(trends.items);
+      renderLatest(overview.latest_submissions);
+    }
+
+    document.getElementById('refreshBtn').addEventListener('click', loadData);
+    document.getElementById('seedBtn').addEventListener('click', async () => {
+      await fetch('/api/admin/seed-demo', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ count: 20 })
+      });
+      await loadData();
+    });
+
+    loadData().catch(error => {
+      console.error(error);
+      trendChart.innerHTML = '<div class="empty">数据加载失败，请检查后端是否已启动。</div>';
+    });
+  </script>
+</body>
+</html>
