@@ -17,7 +17,7 @@ def create_app(test_config: dict | None = None) -> Flask:
     app.config.from_mapping(
         SECRET_KEY="xcx-dev-secret",
         DATABASE="data/xcx.sqlite3",
-        QUESTIONS_PATH="../../xcx/tk/questions.json",
+        QUESTIONS_PATH="../../dc_xcx/tk/questions.json",
         JSON_AS_ASCII=False,
     )
 

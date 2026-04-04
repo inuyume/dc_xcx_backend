@@ -1,0 +1,888 @@
+{
+  "scale_name": "生涯教育理念下青少年自我认知与发展自测量表",
+  "total_questions": 48,
+  "scenarios": [
+    {
+      "id": 1,
+      "name": "日常情绪与状态感受",
+      "question_range": "1-6",
+      "dimension_type": "心理核心维度",
+      "dimension": "情绪状态",
+      "answer_type": "是/否"
+    },
+    {
+      "id": 2,
+      "name": "面对挫折与自我评价",
+      "question_range": "7-12",
+      "dimension_type": "心理核心维度",
+      "dimension": "自我认知与韧性",
+      "answer_type": "是/否"
+    },
+    {
+      "id": 3,
+      "name": "校园人际交往与相处",
+      "question_range": "13-18",
+      "dimension_type": "心理核心维度",
+      "dimension": "人际适应",
+      "answer_type": "是/否"
+    },
+    {
+      "id": 4,
+      "name": "课堂学习与日常备考",
+      "question_range": "19-24",
+      "dimension_type": "学业适配维度",
+      "dimension": "学习习惯",
+      "answer_type": "是/否"
+    },
+    {
+      "id": 5,
+      "name": "学业选择与目标规划",
+      "question_range": "25-30",
+      "dimension_type": "学业适配维度",
+      "dimension": "规划能力",
+      "answer_type": "是/否"
+    },
+    {
+      "id": 6,
+      "name": "课余时间的活动选择",
+      "question_range": "31-36",
+      "dimension_type": "兴趣探索维度",
+      "dimension": "基础兴趣",
+      "answer_type": "感兴趣/不感兴趣"
+    },
+    {
+      "id": 7,
+      "name": "校园实践的角色倾向",
+      "question_range": "37-42",
+      "dimension_type": "职业倾向维度",
+      "dimension": "实践角色",
+      "answer_type": "感兴趣/不感兴趣"
+    },
+    {
+      "id": 8,
+      "name": "生活中的事务参与倾向",
+      "question_range": "43-48",
+      "dimension_type": "职业倾向维度",
+      "dimension": "生活倾向",
+      "answer_type": "感兴趣/不感兴趣"
+    }
+  ],
+  "questions": [
+    {
+      "question_id": 1,
+      "question_text": "莫名觉得烦躁、提不起劲，对喜欢的事也没兴趣",
+      "scenario": 1,
+      "scenario_name": "日常情绪与状态感受",
+      "dimension_type": "心理核心维度",
+      "dimension": "情绪状态",
+      "answer_type": "是/否",
+      "options": [
+        "是",
+        "否"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 2,
+      "question_text": "遇到一点压力就心慌、紧张，很难静下心来做事",
+      "scenario": 1,
+      "scenario_name": "日常情绪与状态感受",
+      "dimension_type": "心理核心维度",
+      "dimension": "情绪状态",
+      "answer_type": "是/否",
+      "options": [
+        "是",
+        "否"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 3,
+      "question_text": "晚上翻来覆去睡不着，或白天总犯困、精神状态差",
+      "scenario": 1,
+      "scenario_name": "日常情绪与状态感受",
+      "dimension_type": "心理核心维度",
+      "dimension": "情绪状态",
+      "answer_type": "是/否",
+      "options": [
+        "是",
+        "否"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 4,
+      "question_text": "容易因为小事生气，情绪上来后很久都平复不了",
+      "scenario": 1,
+      "scenario_name": "日常情绪与状态感受",
+      "dimension_type": "心理核心维度",
+      "dimension": "情绪状态",
+      "answer_type": "是/否",
+      "options": [
+        "是",
+        "否"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 5,
+      "question_text": "独处时总胡思乱想，越想越觉得压抑、不开心",
+      "scenario": 1,
+      "scenario_name": "日常情绪与状态感受",
+      "dimension_type": "心理核心维度",
+      "dimension": "情绪状态",
+      "answer_type": "是/否",
+      "options": [
+        "是",
+        "否"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 6,
+      "question_text": "遇到不顺心的事，只会难过逃避，不会主动调整",
+      "scenario": 1,
+      "scenario_name": "日常情绪与状态感受",
+      "dimension_type": "心理核心维度",
+      "dimension": "情绪状态",
+      "answer_type": "是/否",
+      "options": [
+        "是",
+        "否"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 7,
+      "question_text": "怀疑自己的能力，觉得自己什么事都做不好",
+      "scenario": 2,
+      "scenario_name": "面对挫折与自我评价",
+      "dimension_type": "心理核心维度",
+      "dimension": "自我认知与韧性",
+      "answer_type": "是/否",
+      "options": [
+        "是",
+        "否"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 8,
+      "question_text": "对比身边同学，总觉得自己处处不如别人，很自卑",
+      "scenario": 2,
+      "scenario_name": "面对挫折与自我评价",
+      "dimension_type": "心理核心维度",
+      "dimension": "自我认知与韧性",
+      "answer_type": "是/否",
+      "options": [
+        "是",
+        "否"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 9,
+      "question_text": "即使有小进步，也觉得是运气，不是自己的努力",
+      "scenario": 2,
+      "scenario_name": "面对挫折与自我评价",
+      "dimension_type": "心理核心维度",
+      "dimension": "自我认知与韧性",
+      "answer_type": "是/否",
+      "options": [
+        "是",
+        "否"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 10,
+      "question_text": "做事情前，总先想到失败的结果，不敢大胆尝试",
+      "scenario": 2,
+      "scenario_name": "面对挫折与自我评价",
+      "dimension_type": "心理核心维度",
+      "dimension": "自我认知与韧性",
+      "answer_type": "是/否",
+      "options": [
+        "是",
+        "否"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 11,
+      "question_text": "能接受自己的失误，不会因为没做好过度苛责自己",
+      "scenario": 2,
+      "scenario_name": "面对挫折与自我评价",
+      "dimension_type": "心理核心维度",
+      "dimension": "自我认知与韧性",
+      "answer_type": "是/否",
+      "options": [
+        "是",
+        "否"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 12,
+      "question_text": "会总结没做好的原因，下次遇到类似事会改进",
+      "scenario": 2,
+      "scenario_name": "面对挫折与自我评价",
+      "dimension_type": "心理核心维度",
+      "dimension": "自我认知与韧性",
+      "answer_type": "是/否",
+      "options": [
+        "是",
+        "否"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 13,
+      "question_text": "觉得身边没有能真心倾诉的人，常常感到孤独",
+      "scenario": 3,
+      "scenario_name": "校园人际交往与相处",
+      "dimension_type": "心理核心维度",
+      "dimension": "人际适应",
+      "answer_type": "是/否",
+      "options": [
+        "是",
+        "否"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 14,
+      "question_text": "害怕主动和同学/老师交流，人多的地方会拘谨",
+      "scenario": 3,
+      "scenario_name": "校园人际交往与相处",
+      "dimension_type": "心理核心维度",
+      "dimension": "人际适应",
+      "answer_type": "是/否",
+      "options": [
+        "是",
+        "否"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 15,
+      "question_text": "和同学发生矛盾后，不知道怎么化解，只能冷战",
+      "scenario": 3,
+      "scenario_name": "校园人际交往与相处",
+      "dimension_type": "心理核心维度",
+      "dimension": "人际适应",
+      "answer_type": "是/否",
+      "options": [
+        "是",
+        "否"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 16,
+      "question_text": "不愿意参加班级集体活动，更喜欢一个人待着",
+      "scenario": 3,
+      "scenario_name": "校园人际交往与相处",
+      "dimension_type": "心理核心维度",
+      "dimension": "人际适应",
+      "answer_type": "是/否",
+      "options": [
+        "是",
+        "否"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 17,
+      "question_text": "遇到烦心事，能找到同学/老师倾诉并获得安慰",
+      "scenario": 3,
+      "scenario_name": "校园人际交往与相处",
+      "dimension_type": "心理核心维度",
+      "dimension": "人际适应",
+      "answer_type": "是/否",
+      "options": [
+        "是",
+        "否"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 18,
+      "question_text": "在团队里能自然表达想法，不怕被别人质疑",
+      "scenario": 3,
+      "scenario_name": "校园人际交往与相处",
+      "dimension_type": "心理核心维度",
+      "dimension": "人际适应",
+      "answer_type": "是/否",
+      "options": [
+        "是",
+        "否"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 19,
+      "question_text": "清楚自己哪科擅长、哪科薄弱，会针对性学习",
+      "scenario": 4,
+      "scenario_name": "课堂学习与日常备考",
+      "dimension_type": "学业适配维度",
+      "dimension": "学习习惯",
+      "answer_type": "是/否",
+      "options": [
+        "是",
+        "否"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 20,
+      "question_text": "有固定的学习习惯，课前预习、课后会及时复习",
+      "scenario": 4,
+      "scenario_name": "课堂学习与日常备考",
+      "dimension_type": "学业适配维度",
+      "dimension": "学习习惯",
+      "answer_type": "是/否",
+      "options": [
+        "是",
+        "否"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 21,
+      "question_text": "能根据不同学科的特点，调整自己的学习方法",
+      "scenario": 4,
+      "scenario_name": "课堂学习与日常备考",
+      "dimension_type": "学业适配维度",
+      "dimension": "学习习惯",
+      "answer_type": "是/否",
+      "options": [
+        "是",
+        "否"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 22,
+      "question_text": "会制定学习计划，并且能按计划一步步完成",
+      "scenario": 4,
+      "scenario_name": "课堂学习与日常备考",
+      "dimension_type": "学业适配维度",
+      "dimension": "学习习惯",
+      "answer_type": "是/否",
+      "options": [
+        "是",
+        "否"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 23,
+      "question_text": "容易被外界干扰，上课走神、写作业效率低",
+      "scenario": 4,
+      "scenario_name": "课堂学习与日常备考",
+      "dimension_type": "学业适配维度",
+      "dimension": "学习习惯",
+      "answer_type": "是/否",
+      "options": [
+        "是",
+        "否"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 24,
+      "question_text": "定期复盘学习效果，发现问题会及时调整计划",
+      "scenario": 4,
+      "scenario_name": "课堂学习与日常备考",
+      "dimension_type": "学业适配维度",
+      "dimension": "学习习惯",
+      "answer_type": "是/否",
+      "options": [
+        "是",
+        "否"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 25,
+      "question_text": "会结合自己的特点，认真思考适合自己的选科方向",
+      "scenario": 5,
+      "scenario_name": "学业选择与目标规划",
+      "dimension_type": "学业适配维度",
+      "dimension": "规划能力",
+      "answer_type": "是/否",
+      "options": [
+        "是",
+        "否"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 26,
+      "question_text": "有明确的学习目标，知道自己要朝着什么方向努力",
+      "scenario": 5,
+      "scenario_name": "学业选择与目标规划",
+      "dimension_type": "学业适配维度",
+      "dimension": "规划能力",
+      "answer_type": "是/否",
+      "options": [
+        "是",
+        "否"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 27,
+      "question_text": "不会因为同学/家长的意见，轻易改变自己的选择",
+      "scenario": 5,
+      "scenario_name": "学业选择与目标规划",
+      "dimension_type": "学业适配维度",
+      "dimension": "规划能力",
+      "answer_type": "是/否",
+      "options": [
+        "是",
+        "否"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 28,
+      "question_text": "能合理分配时间，平衡各学科学习，不会偏科",
+      "scenario": 5,
+      "scenario_name": "学业选择与目标规划",
+      "dimension_type": "学业适配维度",
+      "dimension": "规划能力",
+      "answer_type": "是/否",
+      "options": [
+        "是",
+        "否"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 29,
+      "question_text": "对未来的学业发展没什么想法，走一步看一步",
+      "scenario": 5,
+      "scenario_name": "学业选择与目标规划",
+      "dimension_type": "学业适配维度",
+      "dimension": "规划能力",
+      "answer_type": "是/否",
+      "options": [
+        "是",
+        "否"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 30,
+      "question_text": "会根据自己的兴趣，选择课外学习内容或拓展活动",
+      "scenario": 5,
+      "scenario_name": "学业选择与目标规划",
+      "dimension_type": "学业适配维度",
+      "dimension": "规划能力",
+      "answer_type": "是/否",
+      "options": [
+        "是",
+        "否"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 31,
+      "question_text": "动手类活动（如组装模型、手工制作、种植养护）",
+      "scenario": 6,
+      "scenario_name": "课余时间的活动选择",
+      "dimension_type": "兴趣探索维度",
+      "dimension": "基础兴趣",
+      "answer_type": "感兴趣/不感兴趣",
+      "options": [
+        "感兴趣",
+        "不感兴趣"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 32,
+      "question_text": "探索类活动（如做科学小实验、解逻辑谜题、研究新知识）",
+      "scenario": 6,
+      "scenario_name": "课余时间的活动选择",
+      "dimension_type": "兴趣探索维度",
+      "dimension": "基础兴趣",
+      "answer_type": "感兴趣/不感兴趣",
+      "options": [
+        "感兴趣",
+        "不感兴趣"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 33,
+      "question_text": "创意类活动（如画画写作、剪辑视频、编曲设计）",
+      "scenario": 6,
+      "scenario_name": "课余时间的活动选择",
+      "dimension_type": "兴趣探索维度",
+      "dimension": "基础兴趣",
+      "answer_type": "感兴趣/不感兴趣",
+      "options": [
+        "感兴趣",
+        "不感兴趣"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 34,
+      "question_text": "社交类活动（如公益志愿、组织同学聚会、小组交流）",
+      "scenario": 6,
+      "scenario_name": "课余时间的活动选择",
+      "dimension_type": "兴趣探索维度",
+      "dimension": "基础兴趣",
+      "answer_type": "感兴趣/不感兴趣",
+      "options": [
+        "感兴趣",
+        "不感兴趣"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 35,
+      "question_text": "统筹类活动（如策划班级小活动、安排团队任务）",
+      "scenario": 6,
+      "scenario_name": "课余时间的活动选择",
+      "dimension_type": "兴趣探索维度",
+      "dimension": "基础兴趣",
+      "answer_type": "感兴趣/不感兴趣",
+      "options": [
+        "感兴趣",
+        "不感兴趣"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 36,
+      "question_text": "整理类活动（如规划假期时间、整理学习资料、做清单）",
+      "scenario": 6,
+      "scenario_name": "课余时间的活动选择",
+      "dimension_type": "兴趣探索维度",
+      "dimension": "基础兴趣",
+      "answer_type": "感兴趣/不感兴趣",
+      "options": [
+        "感兴趣",
+        "不感兴趣"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 37,
+      "question_text": "实操执行岗（如活动物料准备、动手完成具体任务）",
+      "scenario": 7,
+      "scenario_name": "校园实践的角色倾向",
+      "dimension_type": "职业倾向维度",
+      "dimension": "实践角色",
+      "answer_type": "感兴趣/不感兴趣",
+      "options": [
+        "感兴趣",
+        "不感兴趣"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 38,
+      "question_text": "研究分析岗（如收集活动资料、分析问题解决方案）",
+      "scenario": 7,
+      "scenario_name": "校园实践的角色倾向",
+      "dimension_type": "职业倾向维度",
+      "dimension": "实践角色",
+      "answer_type": "感兴趣/不感兴趣",
+      "options": [
+        "感兴趣",
+        "不感兴趣"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 39,
+      "question_text": "创意设计岗（如设计活动海报、构思活动环节创意）",
+      "scenario": 7,
+      "scenario_name": "校园实践的角色倾向",
+      "dimension_type": "职业倾向维度",
+      "dimension": "实践角色",
+      "answer_type": "感兴趣/不感兴趣",
+      "options": [
+        "感兴趣",
+        "不感兴趣"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 40,
+      "question_text": "沟通协调岗（如对接参与人员、安抚同学情绪、答疑）",
+      "scenario": 7,
+      "scenario_name": "校园实践的角色倾向",
+      "dimension_type": "职业倾向维度",
+      "dimension": "实践角色",
+      "answer_type": "感兴趣/不感兴趣",
+      "options": [
+        "感兴趣",
+        "不感兴趣"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 41,
+      "question_text": "组织管理岗（如安排活动流程、分配同学任务、把控进度）",
+      "scenario": 7,
+      "scenario_name": "校园实践的角色倾向",
+      "dimension_type": "职业倾向维度",
+      "dimension": "实践角色",
+      "answer_type": "感兴趣/不感兴趣",
+      "options": [
+        "感兴趣",
+        "不感兴趣"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 42,
+      "question_text": "后勤整理岗（如记录活动数据、整理活动资料、汇总结果）",
+      "scenario": 7,
+      "scenario_name": "校园实践的角色倾向",
+      "dimension_type": "职业倾向维度",
+      "dimension": "实践角色",
+      "answer_type": "感兴趣/不感兴趣",
+      "options": [
+        "感兴趣",
+        "不感兴趣"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 43,
+      "question_text": "技术实操类（如修理小物件、调试电子设备、动手制作物品）",
+      "scenario": 8,
+      "scenario_name": "生活中的事务参与倾向",
+      "dimension_type": "职业倾向维度",
+      "dimension": "生活倾向",
+      "answer_type": "感兴趣/不感兴趣",
+      "options": [
+        "感兴趣",
+        "不感兴趣"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 44,
+      "question_text": "研究思考类（如分析问题原因、探索事物规律、寻找解决办法）",
+      "scenario": 8,
+      "scenario_name": "生活中的事务参与倾向",
+      "dimension_type": "职业倾向维度",
+      "dimension": "生活倾向",
+      "answer_type": "感兴趣/不感兴趣",
+      "options": [
+        "感兴趣",
+        "不感兴趣"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 45,
+      "question_text": "审美创作类（如布置生活空间、创作文字/视觉作品、设计小物件）",
+      "scenario": 8,
+      "scenario_name": "生活中的事务参与倾向",
+      "dimension_type": "职业倾向维度",
+      "dimension": "生活倾向",
+      "answer_type": "感兴趣/不感兴趣",
+      "options": [
+        "感兴趣",
+        "不感兴趣"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 46,
+      "question_text": "助人服务类（如倾听他人烦恼、帮忙解决生活小事、参与公益服务）",
+      "scenario": 8,
+      "scenario_name": "生活中的事务参与倾向",
+      "dimension_type": "职业倾向维度",
+      "dimension": "生活倾向",
+      "answer_type": "感兴趣/不感兴趣",
+      "options": [
+        "感兴趣",
+        "不感兴趣"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 47,
+      "question_text": "统筹规划类（如策划家庭小聚会、安排集体出行、制定活动方案）",
+      "scenario": 8,
+      "scenario_name": "生活中的事务参与倾向",
+      "dimension_type": "职业倾向维度",
+      "dimension": "生活倾向",
+      "answer_type": "感兴趣/不感兴趣",
+      "options": [
+        "感兴趣",
+        "不感兴趣"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    },
+    {
+      "question_id": 48,
+      "question_text": "规范整理类（如整理家庭档案、统计各类数据、按规则完成事务）",
+      "scenario": 8,
+      "scenario_name": "生活中的事务参与倾向",
+      "dimension_type": "职业倾向维度",
+      "dimension": "生活倾向",
+      "answer_type": "感兴趣/不感兴趣",
+      "options": [
+        "感兴趣",
+        "不感兴趣"
+      ],
+      "score": {
+        "是/感兴趣": 1,
+        "否/不感兴趣": 0
+      }
+    }
+  ]
+}

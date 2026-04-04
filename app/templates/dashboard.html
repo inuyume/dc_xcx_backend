@@ -9,53 +9,102 @@
 <body>
   <main class="screen">
     <section class="hero">
-      <div>
-        <p class="eyebrow">XCX ANALYTICS</p>
-        <h1>青少年自我认知与发展测评数据大屏</h1>
-        <p class="subtitle">聚合展示测评提交、心理预警、学业适配和兴趣方向分布，可作为校内数据看板和汇报参考。</p>
+      <div class="hero-copy">
+        <div class="hero-topline">
+          <p class="eyebrow">XCX ANALYTICS</p>
+          <span class="hero-status" id="syncStatus">等待加载</span>
+        </div>
+        <h1>青少年自我认知与发展测评数据看板</h1>
+        <p class="subtitle">围绕提交规模、发展状态、兴趣倾向和近 14 天变化进行集中展示，适合校内汇报、阶段复盘和测评运营观察。</p>
+        <div class="hero-meta">
+          <div class="meta-pill">
+            <span class="meta-label">当前时间</span>
+            <strong id="currentTime">--</strong>
+          </div>
+          <div class="meta-pill">
+            <span class="meta-label">最近同步</span>
+            <strong id="lastUpdated">--</strong>
+          </div>
+          <div class="meta-pill wide">
+            <span class="meta-label">看板说明</span>
+            <strong>基于实时接口聚合呈现，不改动原有评分和统计逻辑</strong>
+          </div>
+        </div>
       </div>
-      <div class="hero-actions">
-        <button id="refreshBtn">刷新数据</button>
-        <button id="seedBtn" class="ghost">生成示例数据</button>
+      <div class="hero-side">
+        <div class="hero-actions">
+          <button id="refreshBtn">刷新数据</button>
+          <button id="seedBtn" class="ghost">生成示例数据</button>
+        </div>
+        <div class="hero-summary" id="heroSummary">
+          <article class="summary-card">
+            <span class="summary-label">总体状态</span>
+            <strong class="summary-value">--</strong>
+            <p class="summary-text">等待数据</p>
+          </article>
+          <article class="summary-card">
+            <span class="summary-label">兴趣热点</span>
+            <strong class="summary-value">--</strong>
+            <p class="summary-text">等待数据</p>
+          </article>
+        </div>
       </div>
     </section>
 
     <section class="metrics" id="metricCards"></section>
 
+    <section class="insights" id="insightCards"></section>
+
     <section class="grid">
       <article class="panel">
         <div class="panel-head">
-          <h2>整体发展状态分布</h2>
+          <div>
+            <h2>整体发展状态分布</h2>
+            <p>查看当前测评样本中各等级占比</p>
+          </div>
         </div>
         <div id="overallDist" class="list-chart"></div>
       </article>
 
       <article class="panel">
         <div class="panel-head">
-          <h2>核心兴趣方向热度</h2>
+          <div>
+            <h2>核心兴趣方向热度</h2>
+            <p>统计进入核心兴趣 Top 列表的人数热度</p>
+          </div>
         </div>
         <div id="interestDist" class="list-chart"></div>
       </article>
 
       <article class="panel wide">
         <div class="panel-head">
-          <h2>情景模块平均得分</h2>
+          <div>
+            <h2>情景模块平均得分</h2>
+            <p>按模块观察平均表现和样本覆盖情况</p>
+          </div>
         </div>
         <div id="scenarioScores" class="bar-chart"></div>
       </article>
 
       <article class="panel wide">
         <div class="panel-head">
-          <h2>近 14 天提交趋势</h2>
+          <div>
+            <h2>近 14 天提交趋势</h2>
+            <p>按日查看提交波动和活跃变化</p>
+          </div>
         </div>
         <div id="trendChart" class="trend-chart"></div>
       </article>
 
       <article class="panel wide">
         <div class="panel-head">
-          <h2>最近提交记录</h2>
+          <div>
+            <h2>最近提交记录</h2>
+            <p>展示最新 10 条测评结果，便于快速抽查</p>
+          </div>
         </div>
-        <table>
+        <div class="table-wrap">
+          <table>
           <thead>
             <tr>
               <th>ID</th>
@@ -66,18 +115,24 @@
             </tr>
           </thead>
           <tbody id="latestRows"></tbody>
-        </table>
+          </table>
+        </div>
       </article>
     </section>
   </main>
 
   <script>
     const metricCards = document.getElementById('metricCards');
+    const insightCards = document.getElementById('insightCards');
     const overallDist = document.getElementById('overallDist');
     const interestDist = document.getElementById('interestDist');
     const scenarioScores = document.getElementById('scenarioScores');
     const trendChart = document.getElementById('trendChart');
     const latestRows = document.getElementById('latestRows');
+    const syncStatus = document.getElementById('syncStatus');
+    const currentTime = document.getElementById('currentTime');
+    const lastUpdated = document.getElementById('lastUpdated');
+    const heroSummary = document.getElementById('heroSummary');
 
     const metricItems = [
       ['total_submissions', '累计提交'],
@@ -88,23 +143,127 @@
       ['emotion_alert_rate', '情绪预警率']
     ];
 
+    function formatNumber(value, digits = 0) {
+      const number = Number(value || 0);
+      return digits ? number.toFixed(digits) : Math.round(number).toString();
+    }
+
+    function formatDateTime(date = new Date()) {
+      return new Intl.DateTimeFormat('zh-CN', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit'
+      }).format(date);
+    }
+
+    function levelClass(level = '') {
+      if (level.includes('优秀') || level.includes('良好')) return 'good';
+      if (level.includes('风险') || level.includes('预警')) return 'alert';
+      return 'mid';
+    }
+
+    function renderHeroSummary(overview, trends) {
+      const topOverall = overview.overall_distribution?.[0];
+      const topInterest = [...(overview.interest_distribution || [])]
+        .sort((a, b) => (b.value || 0) - (a.value || 0))[0];
+      const trendItems = trends.items || [];
+      const latestVolume = trendItems.at(-1)?.submissions || 0;
+
+      heroSummary.innerHTML = `
+        <article class="summary-card">
+          <span class="summary-label">总体状态</span>
+          <strong class="summary-value">${topOverall?.name || '暂无数据'}</strong>
+          <p class="summary-text">当前占比最高的等级，样本数 ${topOverall?.value || 0}</p>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">兴趣热点</span>
+          <strong class="summary-value">${topInterest?.name || '暂无数据'}</strong>
+          <p class="summary-text">入选核心兴趣次数 ${topInterest?.value || 0}</p>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">最新活跃</span>
+          <strong class="summary-value">${latestVolume}</strong>
+          <p class="summary-text">最近一天提交量</p>
+        </article>
+      `;
+    }
+
     function renderMetrics(totals) {
       metricCards.innerHTML = metricItems.map(([key, label]) => {
         const suffix = key === 'emotion_alert_rate' ? '%' : '';
+        const digits = key === 'total_submissions' ? 0 : 2;
         return `
           <article class="metric-card">
             <span class="metric-label">${label}</span>
-            <strong class="metric-value">${totals[key] ?? 0}${suffix}</strong>
+            <strong class="metric-value">${formatNumber(totals[key], digits)}${suffix}</strong>
           </article>
         `;
       }).join('');
     }
 
+    function renderInsights(overview, trends) {
+      const totals = overview.totals || {};
+      const topOverall = overview.overall_distribution?.[0];
+      const topInterest = [...(overview.interest_distribution || [])]
+        .sort((a, b) => (b.value || 0) - (a.value || 0))[0];
+      const scenarioTop = [...(overview.scenario_scores || [])]
+        .sort((a, b) => (b.avg_score || 0) - (a.avg_score || 0))[0];
+      const trendItems = trends.items || [];
+      const recentWeek = trendItems.slice(-7).reduce((sum, item) => sum + (item.submissions || 0), 0);
+      const previousWeek = trendItems.slice(-14, -7).reduce((sum, item) => sum + (item.submissions || 0), 0);
+      const diff = recentWeek - previousWeek;
+      const trendText = previousWeek
+        ? `${diff >= 0 ? '较上周增加' : '较上周减少'} ${Math.abs(diff)} 份`
+        : '当前仅有一周内趋势数据';
+
+      insightCards.innerHTML = [
+        {
+          title: '风险提示',
+          value: `${formatNumber(totals.emotion_alert_rate, 2)}%`,
+          text: totals.emotion_alert_rate > 25
+            ? '当前预警率偏高，建议优先核查个体样本。'
+            : '整体预警率处于可控区间。'
+        },
+        {
+          title: '主流等级',
+          value: topOverall?.name || '暂无数据',
+          text: topOverall ? `当前该等级样本 ${topOverall.value} 份。` : '尚未形成等级分布。'
+        },
+        {
+          title: '最热兴趣',
+          value: topInterest?.name || '暂无数据',
+          text: topInterest ? `核心兴趣入选 ${topInterest.value} 次。` : '暂无兴趣热度数据。'
+        },
+        {
+          title: '优势模块',
+          value: scenarioTop ? `${scenarioTop.name} ${formatNumber(scenarioTop.avg_score, 2)} 分` : '暂无数据',
+          text: scenarioTop ? `该模块当前平均分最高。` : '暂无模块得分数据。'
+        },
+        {
+          title: '近周趋势',
+          value: `${recentWeek} 份`,
+          text: trendText
+        }
+      ].map(item => `
+        <article class="insight-card">
+          <span class="insight-title">${item.title}</span>
+          <strong class="insight-value">${item.value}</strong>
+          <p class="insight-text">${item.text}</p>
+        </article>
+      `).join('');
+    }
+
     function renderListChart(target, items, valueKey = 'value', maxValue = null) {
+      if (!items.length) {
+        target.innerHTML = '<div class="empty">暂无统计数据</div>';
+        return;
+      }
       const max = maxValue || Math.max(...items.map(item => item[valueKey] || 0), 1);
       target.innerHTML = items.map(item => {
         const width = ((item[valueKey] || 0) / max) * 100;
-        const right = item.avg_score !== undefined ? `${item.avg_score} 分` : `${item[valueKey] || 0}`;
+        const right = item.avg_score !== undefined ? `${formatNumber(item.avg_score, 2)} 分` : `${item[valueKey] || 0}`;
         return `
           <div class="chart-row">
             <div class="chart-label">${item.name}</div>
@@ -116,13 +275,20 @@
     }
 
     function renderScenarioChart(items) {
+      if (!items.length) {
+        scenarioScores.innerHTML = '<div class="empty">暂无模块得分数据</div>';
+        return;
+      }
       scenarioScores.innerHTML = items.map(item => {
         const width = ((item.avg_score || 0) / 6) * 100;
         return `
           <div class="chart-row">
-            <div class="chart-label long">${item.name}</div>
+            <div class="chart-label long">
+              <span>${item.name}</span>
+              <small>样本 ${item.sample_count || 0}</small>
+            </div>
             <div class="chart-track"><div class="chart-fill accent" style="width:${width}%"></div></div>
-            <div class="chart-value">${item.avg_score} / 6</div>
+            <div class="chart-value">${formatNumber(item.avg_score, 2)} / 6</div>
           </div>
         `;
       }).join('');
@@ -150,35 +316,55 @@
     }
 
     function renderLatest(items) {
+      if (!items.length) {
+        latestRows.innerHTML = '<tr><td colspan="5" class="empty-cell">暂无提交记录</td></tr>';
+        return;
+      }
       latestRows.innerHTML = items.map(item => `
         <tr>
           <td>${item.id}</td>
           <td>${item.respondent_name}</td>
-          <td>${item.total_score}</td>
-          <td>${item.overall_level}</td>
-          <td>${item.created_at}</td>
+          <td>${formatNumber(item.total_score, 0)}</td>
+          <td><span class="level-badge ${levelClass(item.overall_level)}">${item.overall_level}</span></td>
+          <td>${item.created_at.replace('T', ' ').slice(0, 16)}</td>
         </tr>
       `).join('');
     }
 
+    function setSyncState(text, status = 'idle') {
+      syncStatus.textContent = text;
+      syncStatus.dataset.state = status;
+    }
+
     async function loadData() {
+      setSyncState('同步中', 'loading');
       const [overviewRes, trendsRes] = await Promise.all([
         fetch('/api/analytics/overview'),
         fetch('/api/analytics/trends?days=14')
       ]);
+
+      if (!overviewRes.ok || !trendsRes.ok) {
+        throw new Error('analytics request failed');
+      }
+
       const overview = await overviewRes.json();
       const trends = await trendsRes.json();
 
       renderMetrics(overview.totals);
+      renderInsights(overview, trends);
+      renderHeroSummary(overview, trends);
       renderListChart(overallDist, overview.overall_distribution);
       renderListChart(interestDist, overview.interest_distribution);
       renderScenarioChart(overview.scenario_scores);
       renderTrend(trends.items);
       renderLatest(overview.latest_submissions);
+      lastUpdated.textContent = formatDateTime();
+      setSyncState('已同步', 'success');
     }
 
     document.getElementById('refreshBtn').addEventListener('click', loadData);
     document.getElementById('seedBtn').addEventListener('click', async () => {
+      setSyncState('生成示例中', 'loading');
       await fetch('/api/admin/seed-demo', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -187,8 +373,14 @@
       await loadData();
     });
 
+    currentTime.textContent = formatDateTime();
+    setInterval(() => {
+      currentTime.textContent = formatDateTime();
+    }, 1000 * 30);
+
     loadData().catch(error => {
       console.error(error);
+      setSyncState('同步失败', 'error');
       trendChart.innerHTML = '<div class="empty">数据加载失败，请检查后端是否已启动。</div>';
     });
   </script>
